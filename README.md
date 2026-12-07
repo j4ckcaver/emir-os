@@ -26,7 +26,7 @@ M5StickC Plus2 için bağımsız, dikey 135x240 ekranlı başlangıç firmware'i
 - Fiziksel güç düğmesi C, cihazın kendi donanım davranışına bırakılmıştır.
 
 ## Saat
-RTC'de kayıtlı yerel saat gösterilir. Gerekirse `pio device monitor` açıp satır sonu ile `TIME YYYY-MM-DD HH:MM:SS` gönderin (kendi güncel yerel tarihinizi/saatinizi yazın). NTP yoktur. RTC doğru ayarlanmamışsa saat de doğru olmaz.
+Cihaz USB ile bağlıyken ve seri monitor kapalıyken `pio run -t sync-time` çalıştırın. Bilgisayarın güncel yerel tarih ve saati otomatik aktarılır; firmware yeniden yüklenmez. Birden fazla seri cihaz varsa `pio run -t sync-time --upload-port COM3` gibi doğru portu belirtin. Cihazın mevcut `TIME` komutunu desteklemesi gerekir. Manuel alternatif: `pio device monitor` üzerinden `TIME YYYY-MM-DD HH:MM:SS` gönderin. NTP yoktur.
 
 ## Kapsam ve sınırlar
 - Gerçek batarya seviyesi; Wi-Fi kapalı / offline.
