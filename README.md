@@ -1,4 +1,4 @@
-# Emir OS v0.1
+# Emir OS v0.2
 
 ![Emir OS — theme preview](docs/images/theme-preview.svg)
 
@@ -23,21 +23,28 @@ M5StickC Plus2 için bağımsız, dikey 135x240 ekranlı başlangıç firmware'i
 - Ekran kapalıyken A veya B: uyandırır, tuşun ilk basımı yalnızca uyanma içindir.
 - Ayarlar: parlaklık (10–100%), otomatik kapanma (15/30/60 sn veya kapalı). NVS'de saklanır.
 - Timer ekranında A başlat/durdur; B sıfırla; uzun B geri.
+- Games: B ile oyun seç, A ile aç. Oyunlarda B geri, A oyuna özel aksiyon.
 - Fiziksel güç düğmesi C, cihazın kendi donanım davranışına bırakılmıştır.
+
+## Games (v0.2)
+- **Tilt maze:** cihazı ekran yukarı bakacak şekilde düz tutup A'ya basarak kalibre et. Eğerek beyaz topu yeşil hedefe ulaştır. A yeniden başlatır. IMU eksen yönleri fiziksel cihazda henüz doğrulanmadı.
+- **Reflex:** A ile başlat, rastgele beklemeden sonra yeşil ekranda A'ya bas. Tepki süresi ve kalıcı en iyi skor (ms). Erken basış hata sayılır.
+- **Dice:** A ile animasyonlu altı yüzlü zar at.
+- Oyunlar çevrimdışı çalışır. B ile geri dön. Otomatik ekran kapanması korunur; zar animasyonu ve refleks testi ekran kapanırsa iptal olur.
 
 ## Saat
 Cihaz USB ile bağlıyken ve seri monitor kapalıyken `pio run -t sync-time` çalıştırın. Bilgisayarın güncel yerel tarih ve saati otomatik aktarılır; firmware yeniden yüklenmez. Birden fazla seri cihaz varsa `pio run -t sync-time --upload-port COM3` gibi doğru portu belirtin. Cihazın mevcut `TIME` komutunu desteklemesi gerekir. Manuel alternatif: `pio device monitor` üzerinden `TIME YYYY-MM-DD HH:MM:SS` gönderin. NTP yoktur.
 
 ## Kapsam ve sınırlar
 - Gerçek batarya seviyesi; Wi-Fi kapalı / offline.
-- Wi-Fi provisioning ve BLE, mobil uygulama, gerçek SOS ve ağ bildirimi henüz yoktur. Safety ekranı sadece simülasyon yapar ve hiçbir mesaj göndermez. Wi-Fi satırı yalnızca durum gösterir.
+- Wi-Fi provisioning ve BLE, mobil uygulama ve ağ özellikleri henüz yoktur. Wi-Fi satırı yalnızca durum gösterir.
 - 10 saniyede ekran kısılır, varsayılan 30 saniyede LCD paneli uykuya alınır ve arka ışık kapatılır. ESP32 işlemcisi çalışmayı sürdürür; gerçek MCU light/deep sleep sonraki aşamada donanım üzerinde test edilerek eklenecektir.
 - PlatformIO derlemesi ve cihaz testi bu paketin hazırlandığı ortamda yapılmadı. İlk yüklemede ekran yönü, metinler, tuşlar, pil ölçümü ve LCD uyandırma davranışını kontrol edin.
 
 ## Tema
 
-Minimal, dikey 135 × 240 arayüz. Siyah zemin (`#080808`), beyaz metin (`#EEEEEE`), yeşil vurgu (`#B5EF8C`), SOS kırmızısı (`#FF625C`).
+Minimal, dikey 135 × 240 arayüz. Siyah zemin (`#080808`), beyaz metin (`#EEEEEE`), yeşil vurgu (`#B5EF8C`), Hata kırmızısı (`#FF625C`).
 
-| Home | Menu | Settings | Safety |
+| Home | Menu | Settings | Games |
 | --- | --- | --- | --- |
-| ![Home](docs/images/home.svg) | ![Menu](docs/images/menu.svg) | ![Settings](docs/images/settings.svg) | ![Safety](docs/images/safety.svg) |
+| ![Home](docs/images/home.svg) | ![Menu](docs/images/menu.svg) | ![Settings](docs/images/settings.svg) | ![Games](docs/images/games.svg) |
