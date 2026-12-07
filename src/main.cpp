@@ -97,10 +97,10 @@ void a(){switch(page){
   case Page::Menu:if(menu==3){screenOff();return;}page=(menu==0?Page::Games:menu==1?Page::Tools:Page::Settings);break;
   case Page::Settings:if(setting==0){brightness=brightness>=100?10:brightness+10;prefs.putInt("bright",brightness);applyBrightness();}else if(setting==2){timeoutIndex=(timeoutIndex+1)%4;prefs.putInt("timeout",timeoutIndex);}break;
   case Page::Games:
-    if(game==0){page=Page::Maze;resetMaze();}
+    if(game==0){page=Page::Maze;beginMaze();}
     else if(game==1){page=Page::Reflex;reflex=ReflexState::Idle;}
     else{page=Page::Dice;diceValue=1;diceRolling=false;}break;
-  case Page::Maze:resetMaze();break;
+  case Page::Maze:if(mazeCalibrated)resetMaze();else captureTilt();break;
   case Page::Reflex:break;
   case Page::Dice:rollDice();break;
   case Page::Tools:page=tool==0?Page::Timer:Page::Info;break;
@@ -109,14 +109,15 @@ void a(){switch(page){
 }}
 void b(){switch(page){case Page::Home:screenOff();break;case Page::Menu:menu=(menu+1)%4;break;case Page::Settings:setting=(setting+1)%3;break;case Page::Games:game=(game+1)%3;break;case Page::Tools:tool=(tool+1)%2;break;case Page::Timer:timerRunning=false;timerElapsed=0;break;default:goBack();break;}}
 // Use release events for short actions; hold B ~0.8s for Back.
-bool bHeld=false,ignoreA=false,ignoreB=false;uint32_t bDown=0;
+bool bHeld=false,ignoreA=false,ignoreB=false;uint32_t bDown=0,aDown=0;
 void keys(){
   if(off){if(M5.BtnA.wasPressed()||M5.BtnB.wasPressed()){ignoreA=M5.BtnA.isPressed();ignoreB=M5.BtnB.isPressed();wake();}return;}
   if(M5.BtnA.wasPressed()||M5.BtnB.wasPressed())activity();
+  if(M5.BtnA.wasPressed())aDown=millis();
   if(M5.BtnA.wasPressed()&&!ignoreA&&page==Page::Reflex){reflexPress();ignoreA=true;}
   if(M5.BtnB.wasPressed()){bDown=millis();bHeld=false;}
   if(!ignoreB&&M5.BtnB.isPressed()&&!bHeld&&millis()-bDown>=800){bHeld=true;activity();goBack();}
-  if(M5.BtnA.wasReleased()){if(!ignoreA){activity();a();}ignoreA=false;}
+  if(M5.BtnA.wasReleased()){if(!ignoreA){activity();if(page==Page::Maze&&millis()-aDown>=800)recalibrateMaze();else a();}ignoreA=false;}
   if(M5.BtnB.wasReleased()){if(!ignoreB&&!bHeld){activity();b();}ignoreB=false;bHeld=false;}
 }
 // Set local RTC from serial: TIME 2026-12-07 17:04:00
@@ -134,7 +135,7 @@ void serialClock(){
 }
 }
 void setup(){
-  M5.begin();Serial.begin(115200);WiFi.mode(WIFI_OFF);
+  auto cfg=M5.config();cfg.internal_imu=true;M5.begin(cfg);Serial.begin(115200);WiFi.mode(WIFI_OFF);
   M5.Display.setRotation(0);if(M5.Display.width()!=W)M5.Display.setRotation(1);
   prefs.begin("emir-os",false);brightness=constrain(prefs.getInt("bright",70),10,100);timeoutIndex=constrain(prefs.getInt("timeout",1),0,3);
   reflexBest=prefs.getUInt("reflexBest",0);

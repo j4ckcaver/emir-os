@@ -27,7 +27,10 @@ M5StickC Plus2 için bağımsız, dikey 135x240 ekranlı başlangıç firmware'i
 - Fiziksel güç düğmesi C, cihazın kendi donanım davranışına bırakılmıştır.
 
 ## Games (v0.2)
-- **Tilt maze:** cihazı ekran yukarı bakacak şekilde düz tutup A'ya basarak kalibre et. Eğerek beyaz topu yeşil hedefe ulaştır. A yeniden başlatır. IMU eksen yönleri fiziksel cihazda henüz doğrulanmadı.
+- **Tilt maze:** her oyun açılışında veya A ile yeniden başlatmada rastgele DFS ile çözülebilir bir labirent üretilir. Top sürekli ivme, sürtünme ve duvar çarpışması ile hareket eder.
+  - İlk açılışta 3 adımlı kalibrasyon: ekran yukarı bakacak şekilde düz tut, A; sağ kenarı aşağı eğ, A; alt kenarı aşağı eğ, A. Her adımda konumu sabit tut. Kalibrasyondan sonra tekrar düz tutarak başla.
+  - Oyun sırasında A yeni labirent, A'ya uzun basma (0.8 sn) yeniden kalibrasyon, B geri. Kalibrasyon cihaz yeniden başlatılana kadar korunur.
+  - Alt satırda X/Y eğim değerleri canlı gösterilir. IMU not found / No IMU data uyarısı sensörün okunamadığı anlamına gelir. Sensör ve yön kalibrasyonu fiziksel cihazda doğrulanmalıdır.
 - **Reflex:** A ile başlat, rastgele beklemeden sonra yeşil ekranda A'ya bas. Tepki süresi ve kalıcı en iyi skor (ms). Erken basış hata sayılır.
 - **Dice:** A ile animasyonlu altı yüzlü zar at.
 - Oyunlar çevrimdışı çalışır. B ile geri dön. Otomatik ekran kapanması korunur; zar animasyonu ve refleks testi ekran kapanırsa iptal olur.
